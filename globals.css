@@ -1,0 +1,103 @@
+/* styles/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-ink: #0B0B14;
+  --c-paper: #F8F7FF;
+  --c-accent1: #FF6B9D;
+  --c-accent2: #FFD23F;
+  --c-accent3: #7C5CFC;
+  --font-display: 'Fredoka', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --text-hi: #FFFFFF;
+  --text-lo: rgba(255, 255, 255, 0.62);
+}
+
+[data-mode='light'] {
+  --glass: rgba(11, 11, 20, 0.05);
+  --glass-border: rgba(11, 11, 20, 0.10);
+  --text-hi: #0B0B14;
+  --text-lo: rgba(11, 11, 20, 0.62);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--c-ink);
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  transition: background 0.5s ease, color 0.5s ease;
+  overscroll-behavior-y: none;
+}
+
+[data-mode='light'] body {
+  background: var(--c-paper);
+}
+
+::selection {
+  background: var(--c-accent1);
+  color: #fff;
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--c-accent1), var(--c-accent2) 50%, var(--c-accent3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.reaction-float {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  font-size: 22px;
+  animation: reactionFloat 2.2s ease-out forwards;
+}
+
+@keyframes reactionFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.1) rotate(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-160px) scale(0.9) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
